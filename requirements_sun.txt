@@ -1,0 +1,12 @@
+# Solar Position Module Dependencies
+# ==================================
+
+# Core dependency: Solar position calculations
+pysolar==0.10
+
+# Timezone support
+pytz==2024.1
+
+# Testing dependencies
+pytest==7.4.3
+pytest-cov==4.1.0  # For coverage reports

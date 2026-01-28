@@ -1,0 +1,16 @@
+# Shadow Computation Pipeline Dependencies
+
+# Core dependencies
+psycopg2-binary==2.9.9  # PostgreSQL adapter
+PyYAML==6.0.1           # Configuration files
+pytz==2024.1            # Timezone support
+
+# Geometry processing
+shapely==2.0.2          # Polygon operations
+
+# Our modules (local)
+# sun.py - Solar position calculations
+# shadow_engine.py - Shadow projection
+
+# Optional: Performance monitoring
+psutil==5.9.6           # Memory and CPU monitoring

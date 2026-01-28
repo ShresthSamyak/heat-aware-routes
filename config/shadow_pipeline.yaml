@@ -1,0 +1,127 @@
+# Shadow Computation Pipeline Configuration
+# =========================================
+
+# Database Configuration
+database:
+  host: localhost
+  port: 5432
+  name: coolroute_db
+  user: coolroute
+  # Password should be set via environment variable: POSTGRES_PASSWORD
+  
+  # Connection pool settings
+  pool:
+    min_connections: 2
+    max_connections: 10
+    connection_timeout: 30  # seconds
+
+# Processing Configuration
+processing:
+  # Number of parallel workers (0 = auto-detect CPU count)
+  workers: 0
+  
+  # Buildings per batch (memory optimization)
+  batch_size: 100
+  
+  # Maximum buildings to process (for testing, 0 = all)
+  max_buildings: 0
+  
+  # Resume from checkpoint if exists
+  resume: true
+  
+  # Checkpoint interval (buildings processed)
+  checkpoint_interval: 1000
+
+# Time Configuration
+time:
+  # Date range to compute shadows for
+  start_date: "2026-01-27"  # YYYY-MM-DD
+  end_date: "2026-01-27"    # YYYY-MM-DD (inclusive)
+  
+  # Time of day range (IST)
+  start_hour: 6   # 6 AM
+  end_hour: 19    # 7 PM (19:00)
+  
+  # Time bucket interval (minutes)
+  interval_minutes: 15
+  
+  # Timezone
+  timezone: "Asia/Kolkata"
+
+# Geographic Configuration
+geographic:
+  # Bengaluru coordinates (for sun position calculation)
+  latitude: 12.9716
+  longitude: 77.5946
+  
+  # SRID for geometries
+  srid: 4326
+
+# Shadow Calculation Settings
+shadow:
+  # Maximum shadow length cap (meters)
+  max_shadow_length: 10000
+  
+  # Minimum sun elevation to compute shadows (degrees)
+  # Below this, shadows are not calculated (treated as nighttime)
+  min_sun_elevation: 0.5
+
+# Logging Configuration
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: INFO
+  
+  # Log file path (null = stdout only)
+  file: "logs/shadow_computation.log"
+  
+  # Log format
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # Performance logging
+  performance:
+    enabled: true
+    log_every_n_buildings: 100
+
+# Checkpoint Configuration
+checkpoint:
+  # Checkpoint file path
+  file: "checkpoints/shadow_progress.json"
+  
+  # Auto-save interval (seconds)
+  auto_save_interval: 60
+
+# Memory Configuration
+memory:
+  # Enable memory usage tracking
+  track_memory: true
+  
+  # Memory limit per worker (MB, 0 = no limit)
+  max_worker_memory: 2048
+  
+  # Garbage collection frequency (buildings processed)
+  gc_interval: 500
+
+# Error Handling
+error_handling:
+  # Maximum retries for failed buildings
+  max_retries: 3
+  
+  # Retry delay (seconds)
+  retry_delay: 5
+  
+  # Continue on error (don't stop pipeline)
+  continue_on_error: true
+  
+  # Failed buildings log file
+  failed_buildings_log: "logs/failed_buildings.log"
+
+# Output Configuration
+output:
+  # Table name for shadow polygons
+  table: shadow_polygons
+  
+  # Insert batch size (rows per transaction)
+  insert_batch_size: 50
+  
+  # Skip if shadow already exists for building+time
+  skip_existing: true

@@ -1,0 +1,56 @@
+{
+    "header": {
+        "title": "CoolRoute",
+        "subtitle": "Find the coolest path",
+        "location": "Bengaluru"
+    },
+    "form": {
+        "title": "Plan Your Route",
+        "startLocation": "Start Location",
+        "endLocation": "End Location",
+        "departureTime": "Departure Time",
+        "latitude": "Latitude",
+        "longitude": "Longitude",
+        "useCurrentLocation": "Use current location",
+        "findRoute": "Find Cooler Route",
+        "findingRoutes": "Finding Routes...",
+        "quickInfo": "We'll compare the fastest route with a cooler alternative that maximizes shade coverage."
+    },
+    "map": {
+        "legend": "Routes",
+        "fastestRoute": "Fastest Route",
+        "coolRoute": "Cool Route",
+        "loading": "Loading map...",
+        "emptyState": "Enter start and end locations to find the coolest route",
+        "startMarker": "Start",
+        "endMarker": "End"
+    },
+    "results": {
+        "title": "Route Comparison",
+        "coolRouteTitle": "Cool Route",
+        "fastestRouteTitle": "Fastest Route",
+        "shade": "Shade",
+        "time": "Time",
+        "distance": "Distance",
+        "tradeoffs": "Trade-offs",
+        "extraTime": "Extra time",
+        "extraDistance": "Extra distance",
+        "moreShade": "More shade",
+        "recommendation": "Recommendation",
+        "shadedDistance": "Shaded distance",
+        "totalTime": "Total time",
+        "minutes": "min"
+    },
+    "error": {
+        "title": "Error",
+        "failedToCalculate": "Failed to calculate route",
+        "geolocationFailed": "Unable to get current location"
+    },
+    "loading": {
+        "calculating": "Finding routes..."
+    },
+    "language": {
+        "english": "English",
+        "hindi": "हिन्दी"
+    }
+}

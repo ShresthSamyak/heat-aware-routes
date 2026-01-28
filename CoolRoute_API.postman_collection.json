@@ -1,0 +1,75 @@
+{
+    "info": {
+        "name": "CoolRoute API",
+        "description": "Heat-aware routing API endpoints",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Health Check",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8000/health",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "health"
+                    ]
+                },
+                "description": "Check API health status"
+            }
+        },
+        {
+            "name": "Calculate Route",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"start_lat\": 12.9716,\n  \"start_lon\": 77.5946,\n  \"end_lat\": 12.9352,\n  \"end_lon\": 77.6245,\n  \"departure_time\": \"2026-01-28T14:00:00+05:30\",\n  \"preference\": \"coolest\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8000/route",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "route"
+                    ]
+                },
+                "description": "Calculate fastest vs cool route comparison"
+            }
+        },
+        {
+            "name": "Root Endpoint",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8000/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        ""
+                    ]
+                },
+                "description": "Get API information"
+            }
+        }
+    ]
+}

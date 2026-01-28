@@ -1,0 +1,97 @@
+version: '3.8'
+
+services:
+  # CoolRoute API
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: coolroute-api
+    ports:
+      - "8000:8000"
+    environment:
+      # Database
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: coolroute_db
+      DB_USER: coolroute
+      DB_PASSWORD: ${DB_PASSWORD:-coolroute_password}
+      
+      # Valhalla
+      VALHALLA_URL: http://valhalla:8002
+      
+      # Optional: Redis
+      # REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - postgres
+      # - valhalla  # Uncomment when Valhalla is configured
+      # - redis     # Uncomment if using Redis
+    networks:
+      - coolroute-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # PostgreSQL Database
+  postgres:
+    image: postgis/postgis:15-3.3
+    container_name: coolroute-postgres
+    environment:
+      POSTGRES_DB: coolroute_db
+      POSTGRES_USER: coolroute
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-coolroute_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    networks:
+      - coolroute-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U coolroute"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Optional: Redis for caching
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: coolroute-redis
+  #   ports:
+  #     - "6379:6379"
+  #   volumes:
+  #     - redis-data:/data
+  #   networks:
+  #     - coolroute-network
+  #   restart: unless-stopped
+  #   healthcheck:
+  #     test: ["CMD", "redis-cli", "ping"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+
+  # Optional: Valhalla routing engine
+  # valhalla:
+  #   image: ghcr.io/gis-ops/docker-valhalla/valhalla:latest
+  #   container_name: coolroute-valhalla
+  #   ports:
+  #     - "8002:8002"
+  #   volumes:
+  #     - valhalla-data:/custom_files
+  #   networks:
+  #     - coolroute-network
+  #   restart: unless-stopped
+
+networks:
+  coolroute-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  # redis-data:
+  # valhalla-data:

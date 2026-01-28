@@ -1,0 +1,56 @@
+{
+    "header": {
+        "title": "कूलरूट",
+        "subtitle": "सबसे ठंडा रास्ता खोजें",
+        "location": "बेंगलुरु"
+    },
+    "form": {
+        "title": "अपना मार्ग योजना बनाएं",
+        "startLocation": "प्रारंभ स्थान",
+        "endLocation": "अंतिम स्थान",
+        "departureTime": "प्रस्थान समय",
+        "latitude": "अक्षांश",
+        "longitude": "देशांतर",
+        "useCurrentLocation": "वर्तमान स्थान उपयोग करें",
+        "findRoute": "ठंडा रास्ता खोजें",
+        "findingRoutes": "रास्ते खोज रहे हैं...",
+        "quickInfo": "हम सबसे तेज़ रास्ते की तुलना एक ठंडे विकल्प से करेंगे जो छाया को अधिकतम करता है।"
+    },
+    "map": {
+        "legend": "मार्ग",
+        "fastestRoute": "सबसे तेज़ रास्ता",
+        "coolRoute": "ठंडा रास्ता",
+        "loading": "नक्शा लोड हो रहा है...",
+        "emptyState": "सबसे ठंडा रास्ता खोजने के लिए प्रारंभ और अंतिम स्थान दर्ज करें",
+        "startMarker": "शुरू",
+        "endMarker": "अंत"
+    },
+    "results": {
+        "title": "मार्ग तुलना",
+        "coolRouteTitle": "ठंडा रास्ता",
+        "fastestRouteTitle": "सबसे तेज़ रास्ता",
+        "shade": "छाया",
+        "time": "समय",
+        "distance": "दूरी",
+        "tradeoffs": "व्यापार-बंद",
+        "extraTime": "अतिरिक्त समय",
+        "extraDistance": "अतिरिक्त दूरी",
+        "moreShade": "अधिक छाया",
+        "recommendation": "सिफारिश",
+        "shadedDistance": "छायादार दूरी",
+        "totalTime": "कुल समय",
+        "minutes": "मिनट"
+    },
+    "error": {
+        "title": "त्रुटि",
+        "failedToCalculate": "मार्ग की गणना करने में विफल",
+        "geolocationFailed": "वर्तमान स्थान प्राप्त करने में असमर्थ"
+    },
+    "loading": {
+        "calculating": "रास्ते खोज रहे हैं..."
+    },
+    "language": {
+        "english": "English",
+        "hindi": "हिन्दी"
+    }
+}
