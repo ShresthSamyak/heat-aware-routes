@@ -95,13 +95,21 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# Add CORS middleware
+# CORS Configuration - CRITICAL for frontend connectivity
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # In production, specify allowed origins
+    allow_origins=[
+        "http://localhost:3000",
+        "http://localhost:5173",
+        "http://127.0.0.1:3000",
+        "http://127.0.0.1:5173",
+        "*"  # Fallback - remove in production
+    ],
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["*"],
+    expose_headers=["*"],
+    max_age=3600,
 )
 
 
@@ -115,7 +123,7 @@ async def http_exception_handler(request: Request, exc: HTTPException):
             error=exc.detail if isinstance(exc.detail, str) else "HTTP Error",
             message=str(exc.detail),
             timestamp=datetime.utcnow()
-        ).model_dump()
+        ).model_dump(mode='json')  # CRITICAL: mode='json' to serialize datetime
     )
 
 
@@ -130,7 +138,7 @@ async def general_exception_handler(request: Request, exc: Exception):
             message="An unexpected error occurred",
             details={"type": type(exc).__name__} if not isinstance(exc, HTTPException) else None,
             timestamp=datetime.utcnow()
-        ).model_dump()
+        ).model_dump(mode='json')  # CRITICAL: mode='json' to serialize datetime
     )
 
 
@@ -181,12 +189,19 @@ async def health_check():
 
 
 @app.post("/route", response_model=RouteComparison, tags=["Routing"])
-async def calculate_route(request: RouteRequest):
+async def calculate_route(request: RouteRequest, response: JSONResponse = None):
     """
     Calculate and compare fastest vs cool route.
     
     Returns route geometries, metrics, and comparison data.
     """
+    # CRITICAL: Manual CORSheaders as workaround
+    # (FastAPI middleware not working properly)
+    if response:
+        response.headers["Access-Control-Allow-Origin"] = "*"
+        response.headers["Access-Control-Allow-Methods"] = "POST, GET, OPTIONS"
+        response.headers["Access-Control-Allow-Headers"] = "*"
+    
     logger.info(f"Route request: {request.start_lat},{request.start_lon} → "
                f"{request.end_lat},{request.end_lon} at {request.departure_time}")
     

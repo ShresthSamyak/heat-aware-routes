@@ -1,0 +1,58 @@
+# Shadow Computation Configuration - Demo
+# Designed for small test area with hourly time buckets
+
+# Database configuration
+database:
+  host: localhost
+  port: 5432
+  name: coolroute_db
+  user: coolroute
+  password: coolroute_password
+  pool:
+    min_connections: 2
+    max_connections: 10
+    connection_timeout: 30
+
+# Processing configuration
+processing:
+  batch_size: 50
+  workers: 2  # Number of parallel processes
+  checkpoint_interval: 50  # Save checkpoint every N buildings
+  max_buildings: 0  # 0 = process all buildings
+  resume: false  # Set to true to resume from checkpoint
+
+# Time configuration
+time:
+  timezone: "Asia/Kolkata"
+  start_date: "2026-01-29"
+  end_date: "2026-01-29"
+  interval_minutes: 60  # Hourly time buckets (24 per day)
+  start_hour: 6  # Start at 6 AM
+  end_hour: 18  # End at 6 PM
+
+# Geographic configuration
+geographic:
+  latitude: 12.9355  # Koramangala, Bangalore
+  longitude: 77.6245
+  srid: 4326  # WGS84
+
+# Shadow computation settings
+shadow:
+  min_sun_elevation: 5  # Skip sun below 5 degrees (twilight)
+  max_shadow_length_meters: 1000  # Optional limit
+
+# Checkpoint configuration
+checkpoint:
+  file: "checkpoints/demo.json"
+  
+# Logging configuration
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: null  # null = console only, or set to "logs/shadow_computation.log"
+  performance:
+    log_every_n_buildings: 10  # Log progress every N buildings
+
+# Memory management
+memory:
+  gc_interval: 100  # Run garbage collection every N buildings

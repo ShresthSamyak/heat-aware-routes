@@ -174,6 +174,8 @@ class ErrorResponse(BaseModel):
     message: str = Field(..., description="Error message")
     details: Optional[Dict[str, Any]] = Field(None, description="Additional error details")
     timestamp: datetime = Field(default_factory=datetime.utcnow)
+    
+    model_config = ConfigDict(json_encoders={datetime: lambda v: v.isoformat()})
 
 
 class HealthResponse(BaseModel):
@@ -184,3 +186,5 @@ class HealthResponse(BaseModel):
     valhalla_connected: bool = Field(..., description="Valhalla connectivity")
     database_connected: bool = Field(..., description="Database connectivity")
     timestamp: datetime = Field(default_factory=datetime.utcnow)
+    
+    model_config = ConfigDict(json_encoders={datetime: lambda v: v.isoformat()})

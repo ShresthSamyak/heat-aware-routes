@@ -16,21 +16,20 @@ services:
       DB_NAME: coolroute_db
       DB_USER: coolroute
       DB_PASSWORD: ${DB_PASSWORD:-coolroute_password}
-      
+
       # Valhalla
       VALHALLA_URL: http://valhalla:8002
-      
       # Optional: Redis
       # REDIS_URL: redis://redis:6379/0
     depends_on:
       - postgres
-      # - valhalla  # Uncomment when Valhalla is configured
+      - valhalla # Enabled for routing
       # - redis     # Uncomment if using Redis
     networks:
       - coolroute-network
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      test: [ "CMD", "curl", "-f", "http://localhost:8000/health" ]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -53,7 +52,7 @@ services:
       - coolroute-network
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U coolroute"]
+      test: [ "CMD-SHELL", "pg_isready -U coolroute" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -75,23 +74,28 @@ services:
   #     timeout: 5s
   #     retries: 5
 
-  # Optional: Valhalla routing engine
-  # valhalla:
-  #   image: ghcr.io/gis-ops/docker-valhalla/valhalla:latest
-  #   container_name: coolroute-valhalla
-  #   ports:
-  #     - "8002:8002"
-  #   volumes:
-  #     - valhalla-data:/custom_files
-  #   networks:
-  #     - coolroute-network
-  #   restart: unless-stopped
+  # Valhalla routing engine
+  valhalla:
+    image: ghcr.io/gis-ops/docker-valhalla/valhalla:latest
+    container_name: coolroute-valhalla
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./data:/custom_files
+    environment:
+      - tile_urls=/custom_files/bangalore.osm.pbf
+      - build_elevation=False
+      - build_admins=False
+      - build_time_zones=False
+    networks:
+      - coolroute-network
+    restart: unless-stopped
 
 networks:
   coolroute-network:
     driver: bridge
 
 volumes:
-  postgres-data:
-  # redis-data:
-  # valhalla-data:
+  postgres-data: # redis-data:
+
+  valhalla-data:

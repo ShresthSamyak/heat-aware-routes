@@ -35,12 +35,12 @@ processing:
 # Time Configuration
 time:
   # Date range to compute shadows for
-  start_date: "2026-01-27"  # YYYY-MM-DD
-  end_date: "2026-01-27"    # YYYY-MM-DD (inclusive)
+  start_date: "2026-01-29"  # YYYY-MM-DD (today)
+  end_date: "2026-01-29"    # YYYY-MM-DD (inclusive)
   
   # Time of day range (IST)
   start_hour: 6   # 6 AM
-  end_hour: 19    # 7 PM (19:00)
+  end_hour: 18    # 6 PM (18:00)
   
   # Time bucket interval (minutes)
   interval_minutes: 15
